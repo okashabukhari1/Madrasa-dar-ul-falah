@@ -26,7 +26,10 @@
     <h1>مدرسہ دار الفلاح</h1>
     <p>بی-19، فردوس کالونی، کراچی</p>
   </div>
-  <a class="pdf-link" href="images/Taruf%20Nama.pdf" download>تعارف نامہ (PDF)</a>
+  <a class="pdf-link" href="images/Taruf%20Nama.pdf" download>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+    <span>تعارف نامہ (PDF)</span>
+  </a>
 </header>
 
 <main class="stage">
@@ -35,18 +38,22 @@
   <div class="viewer" id="viewer">
     <div class="book-shadow" id="bookShadow" aria-hidden="true"></div>
     <canvas id="bookCanvas" tabindex="0" role="img" aria-describedby="kbdHelp" aria-label="تعارف نامہ"></canvas>
-    <!-- Urdu book: the next page lies on the left -->
-    <button class="nav nav-next" id="nextBtn" type="button" aria-label="اگلا صفحہ">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-    </button>
-    <button class="nav nav-prev" id="prevBtn" type="button" aria-label="پچھلا صفحہ">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-    </button>
     <div class="fallback" id="fallback" hidden></div>
   </div>
 
-  <div class="pager" aria-hidden="true">
-    <span id="pageNow">۱</span><span class="sep">/</span><span id="pageTotal">۸</span>
+  <!-- RTL row: previous on the right, next on the left (where the next page lies) -->
+  <div class="controls">
+    <button class="nav nav-prev" id="prevBtn" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      <span>پچھلا پیج</span>
+    </button>
+    <div class="pager" aria-hidden="true">
+      <span id="pageNow">۱</span><span class="sep">/</span><span id="pageTotal">۸</span>
+    </div>
+    <button class="nav nav-next" id="nextBtn" type="button">
+      <span>اگلا پیج</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
   </div>
   <p class="sr-only" id="status" aria-live="polite"></p>
 </main>

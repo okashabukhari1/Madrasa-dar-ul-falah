@@ -39,6 +39,9 @@ body{
   background:#fff;border-radius:999px;padding:.45rem 1.1rem;
   box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);transition:box-shadow .2s,transform .2s;
 }
+.pdf-link{display:inline-flex;align-items:center;gap:.4rem}
+.pdf-link svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.pdf-link:hover svg{transform:translateY(2px)}
 .pdf-link:hover{box-shadow:0 2px 4px rgba(0,0,0,.08),0 8px 22px rgba(0,0,0,.1);transform:translateY(-1px)}
 .pdf-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
@@ -59,39 +62,44 @@ body{
     0 40px 60px -30px rgba(40,36,28,.25);
 }
 
+/* bottom bar: buttons either side of the page counter */
+.controls{
+  display:flex;align-items:center;justify-content:center;gap:clamp(1rem,5vw,3.5rem);
+  width:100%;padding:.5rem 1rem .9rem;
+}
 .nav{
-  position:absolute;top:50%;translate:0 -50%;z-index:2;width:46px;height:46px;border-radius:50%;
-  display:grid;place-items:center;border:0;cursor:pointer;color:var(--ink);background:#fff;
+  height:46px;padding:0 1.15rem;border-radius:999px;
+  display:flex;align-items:center;gap:.45rem;border:0;cursor:pointer;color:var(--ink);background:#fff;
+  font:600 1rem/1 'Noto Naskh Arabic',serif;white-space:nowrap;
   box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.08);
   transition:transform .2s var(--ease),opacity .25s,box-shadow .2s;
 }
-.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nav:hover:not(:disabled){transform:scale(1.07);box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+.nav svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){transform:scale(1.04);box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
 .nav:active:not(:disabled){transform:scale(.96)}
-.nav:disabled{opacity:0;pointer-events:none}
+.nav:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
 .nav:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.nav-next{left:clamp(.8rem,3vw,2.5rem)}
-.nav-prev{right:clamp(.8rem,3vw,2.5rem)}
 
 .pager{
-  height:64px;display:flex;gap:.55rem;align-items:center;
+  min-width:4.5rem;justify-content:center;display:flex;gap:.55rem;align-items:center;
   font:600 1rem/1 'Noto Naskh Arabic',serif;color:var(--ink);font-variant-numeric:tabular-nums;
 }
 .pager .sep,#pageTotal{color:#b3b1aa;font-weight:400}
 
 /* no WebGL: plain scrolling pages */
+.fallback[hidden]{display:none}   /* otherwise display:grid overrides hidden and covers the book */
 .fallback{position:absolute;inset:0;overflow-y:auto;display:grid;justify-items:center;gap:1.2rem;padding:1rem}
 .fallback img{width:min(560px,92vw);height:auto;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-body.no-webgl #bookCanvas,body.no-webgl .nav,body.no-webgl .pager,body.no-webgl .book-shadow{display:none}
+body.no-webgl #bookCanvas,body.no-webgl .controls,body.no-webgl .book-shadow{display:none}
 
-/* phones: one page at a time, arrows move down beside the page counter */
+/* phones: one page at a time, compact header and bar */
 @media (max-width:760px){
   .top{padding-top:.6rem}
   .top p{display:none}
   .pdf-link{font-size:.8rem;padding:.35rem .9rem}
-  .nav{top:auto;bottom:-53px;translate:none;width:42px;height:42px}
-  .nav-next{left:1rem}
-  .nav-prev{right:1rem}
+  .top-logo{width:38px;height:38px}
+  .controls{justify-content:space-between;padding:.4rem .75rem .7rem}
+  .nav{height:42px;padding:0 .95rem;font-size:.92rem}
 }
 
 @media (prefers-reduced-motion:reduce){

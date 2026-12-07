@@ -313,8 +313,8 @@
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
-    const side = w > 1000 ? 120 : 84;  // room for the round arrow buttons
-    const S = single ? Math.min(w * .92, h * .94 / RATIO) : Math.min((w - 2 * side) / 2, h * .9 / RATIO);
+    // fill the viewer, leaving just a thin margin for the shadow
+    const S = single ? Math.min(w * .97, h * .97 / RATIO) : Math.min(w * .96 / 2, h * .95 / RATIO);
     let off = offsetFor(pos);
     if (turn) off = lerp(off, offsetFor(pos + turn.dir), smooth(progressOf(turn)));
     view = { S, off, w, h };
