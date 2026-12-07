@@ -1,18 +1,17 @@
 :root{
-  --bg:#f6f3ec;        /* page background */
+  --bg:#eeece7;        /* warm grey, like the reference flipbook */
   --ink:#1d2350;       /* text */
-  --indigo:#4d5aa8;    /* single accent, taken from the brochure */
-  --w:min(44vw, calc(86vh / 1.414), 560px);   /* one page width */
-  --h:calc(var(--w) * 1.414);
+  --muted:#8b8a85;
+  --indigo:#4d5aa8;    /* accent taken from the brochure */
   --ease:cubic-bezier(.45,.05,.25,1);
 }
 *{box-sizing:border-box;margin:0}
-html,body{min-height:100%}
+html,body{height:100%}
 body{
   font-family:'Noto Naskh Arabic',serif;color:var(--ink);background:var(--bg);
-  min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;
+  height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
 }
-body.is-loading{overflow:hidden}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 /* ---------- loader ---------- */
 #loader{
@@ -30,90 +29,71 @@ body.is-loading{overflow:hidden}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes breathe{50%{transform:scale(.94)}}
 
-/* ---------- header ---------- */
-.top{display:flex;align-items:center;gap:1rem;padding:1rem clamp(1rem,4vw,3rem)}
-.top-logo{width:56px;height:56px;border-radius:50%;object-fit:cover}
-.top h1{font-family:'Noto Nastaliq Urdu',serif;font-size:clamp(1.4rem,3vw,2rem);font-weight:700;line-height:1.9}
-.top p{font-size:.95rem;opacity:.7}
+/* ---------- header (kept quiet so the book is the focus) ---------- */
+.top{display:flex;align-items:center;gap:.8rem;padding:.9rem clamp(1rem,3vw,2.2rem) 0}
+.top-logo{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.top h1{font-family:'Noto Nastaliq Urdu',serif;font-size:1.25rem;font-weight:700;line-height:1.9}
+.top p{font-size:.8rem;color:var(--muted)}
+.pdf-link{
+  margin-inline-start:auto;font-size:.9rem;font-weight:600;color:var(--ink);text-decoration:none;
+  background:#fff;border-radius:999px;padding:.45rem 1.1rem;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);transition:box-shadow .2s,transform .2s;
+}
+.pdf-link:hover{box-shadow:0 2px 4px rgba(0,0,0,.08),0 8px 22px rgba(0,0,0,.1);transform:translateY(-1px)}
+.pdf-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
 /* ---------- book ---------- */
-.stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem 1rem 1.2rem;gap:1.1rem}
-.book-wrap{perspective:2600px;padding:0 0 10px}
-.book{
-  position:relative;width:calc(var(--w) * 2);height:var(--h);
-  transform-style:preserve-3d;transition:transform .9s var(--ease);
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
+.viewer{position:relative;flex:1;min-height:0;width:100%;touch-action:pan-y}
+#bookCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none}
+#bookCanvas.dragging{cursor:grabbing}
+#bookCanvas:focus-visible{outline:2px solid var(--indigo);outline-offset:-6px;border-radius:12px}
+
+/* soft contact shadow under the pages; JS keeps it in step with the book */
+.book-shadow{
+  position:absolute;left:0;top:0;width:0;height:0;border-radius:3px;pointer-events:none;
+  box-shadow:
+    0 1px 1px rgba(40,36,28,.06),
+    0 6px 10px -2px rgba(40,36,28,.10),
+    0 24px 34px -14px rgba(40,36,28,.30),
+    0 40px 60px -30px rgba(40,36,28,.25);
 }
 
-/* Urdu book: spine in the middle, unread pages stacked on the left, turning to the right */
-.sheet,.back-cover{position:absolute;top:0;left:0;width:var(--w);height:var(--h)}
-.sheet{
-  transform-origin:right center;transform-style:preserve-3d;
-  transition:transform 1s var(--ease);cursor:pointer;
-  translate:0 0 var(--z,0px);
+.nav{
+  position:absolute;top:50%;translate:0 -50%;z-index:2;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;border:0;cursor:pointer;color:var(--ink);background:#fff;
+  box-shadow:0 1px 2px rgba(0,0,0,.06),0 6px 18px rgba(0,0,0,.08);
+  transition:transform .2s var(--ease),opacity .25s,box-shadow .2s;
 }
-.sheet.flipped{transform:rotateY(180deg)}
-.face{
-  position:absolute;inset:0;overflow:hidden;background:#fff;backface-visibility:hidden;-webkit-backface-visibility:hidden;
-}
-.face img{width:100%;height:100%;display:block;object-fit:fill;user-select:none;-webkit-user-drag:none}
-.face.back{transform:rotateY(180deg)}
-.face::after{content:"";position:absolute;inset:0;pointer-events:none;background:transparent}
-.face.front{border-radius:4px 0 0 4px;box-shadow:-3px 4px 14px rgba(29,35,80,.25)}
-.face.back{border-radius:0 4px 4px 0;box-shadow:3px 4px 14px rgba(29,35,80,.25)}
-.sheet.flipped .face.front,.sheet:not(.flipped) .face.back{box-shadow:none}
+.nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav:hover:not(:disabled){transform:scale(1.07);box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(0,0,0,.12)}
+.nav:active:not(:disabled){transform:scale(.96)}
+.nav:disabled{opacity:0;pointer-events:none}
+.nav:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.nav-next{left:clamp(.8rem,3vw,2.5rem)}
+.nav-prev{right:clamp(.8rem,3vw,2.5rem)}
 
-/* flat shade while a page is turning */
-.sheet.turning .face::after{animation:shade 1s var(--ease)}
-@keyframes shade{50%{background:rgba(29,35,80,.18)}}
-
-.back-cover{
-  display:grid;place-items:center;border-radius:4px 0 0 4px;background:var(--indigo);
-  box-shadow:-3px 4px 14px rgba(29,35,80,.25);
+.pager{
+  height:64px;display:flex;gap:.55rem;align-items:center;
+  font:600 1rem/1 'Noto Naskh Arabic',serif;color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.back-cover img,.plain img{width: 250px; height: 250px; border-radius:50%}
-.plain{display:grid;place-items:center;background:var(--indigo)}
+.pager .sep,#pageTotal{color:#b3b1aa;font-weight:400}
 
-/* ---------- controls ---------- */
-.controls{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;justify-content:center}
-.controls button{
-  font:600 1.05rem 'Noto Naskh Arabic',serif;color:#fff;background:var(--indigo);
-  border:0;border-radius:6px;padding:.6rem 1.4rem;cursor:pointer;transition:background .2s,opacity .2s;
+/* no WebGL: plain scrolling pages */
+.fallback{position:absolute;inset:0;overflow-y:auto;display:grid;justify-items:center;gap:1.2rem;padding:1rem}
+.fallback img{width:min(560px,92vw);height:auto;box-shadow:0 10px 30px rgba(0,0,0,.15)}
+body.no-webgl #bookCanvas,body.no-webgl .nav,body.no-webgl .pager,body.no-webgl .book-shadow{display:none}
+
+/* phones: one page at a time, arrows move down beside the page counter */
+@media (max-width:760px){
+  .top{padding-top:.6rem}
+  .top p{display:none}
+  .pdf-link{font-size:.8rem;padding:.35rem .9rem}
+  .nav{top:auto;bottom:-53px;translate:none;width:42px;height:42px}
+  .nav-next{left:1rem}
+  .nav-prev{right:1rem}
 }
-.controls button:hover:not(:disabled){background:var(--ink)}
-.controls button:disabled{opacity:.35;cursor:not-allowed}
-.controls button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.arr{font-size:.8em}
-#status{min-width:8rem;text-align:center;font-size:1.1rem;font-weight:600}
-.hint{font-size:.9rem;opacity:.6;text-align:center}
 
 @media (prefers-reduced-motion:reduce){
-  .book,.sheet{transition-duration:.01s}
   .loader-logo svg,.loader-logo img{animation:none}
-}
-
-/* ---------- mobile: single full-screen page ---------- */
-.single-wrap{display:none}
-.leaf{
-  position:absolute;inset:0;transform-origin:right center;transform-style:preserve-3d;
-  transition:transform .9s var(--ease);translate:0 0 var(--z,0px);cursor:pointer;
-}
-.leaf.flipped{transform:rotateY(180deg)}
-.leaf .face{border-radius:0;box-shadow:none}
-.leaf .face.back{background:var(--bg)}
-.leaf.turning .face::after{animation:shade .9s var(--ease)}
-
-@media (max-width:800px){
-  :root{--w:100vw;--bar:64px}
-  @supports (height:100dvh){:root{--w:min(100vw, calc((100dvh - var(--bar)) / 1.414))}}
-  body{overflow:hidden;height:100vh;height:100dvh}
-  .top,.hint,.book-wrap{display:none}
-  .stage{padding:0 0 var(--bar);gap:0;justify-content:center;overflow:hidden}
-  .single-wrap{display:block;perspective:1800px;width:100%;display:flex;justify-content:center}
-  .single{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d}
-  .controls{
-    position:fixed;left:0;right:0;bottom:0;height:var(--bar);z-index:5;
-    background:var(--bg);border-top:1px solid #dcd8cc;flex-wrap:nowrap;gap:.5rem;padding:0 .75rem;
-  }
-  .controls button{padding:.45rem .9rem;font-size:.95rem}
-  #status{min-width:0;flex:1;font-size:1rem}
 }

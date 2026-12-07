@@ -26,45 +26,29 @@
     <h1>مدرسہ دار الفلاح</h1>
     <p>بی-19، فردوس کالونی، کراچی</p>
   </div>
+  <a class="pdf-link" href="images/Taruf%20Nama.pdf" download>تعارف نامہ (PDF)</a>
 </header>
 
 <main class="stage">
-  <div class="book-wrap" id="bookWrap">
-    <div class="book" id="book" data-state="0">
-      <div class="back-cover"><img src="images/madrasa-dar-ul-falah-logo.jpg" alt=""></div>
+  <p class="sr-only" id="kbdHelp">بائیں تیر سے اگلا صفحہ، دائیں تیر سے پچھلا صفحہ۔ Home سے سرورق اور End سے آخری صفحہ کھلتا ہے۔ صفحے کا کنارہ کھینچ کر بھی پلٹ سکتے ہیں۔</p>
 
-      <div class="sheet" data-i="0">
-        <div class="face front plain"><img src="images/madrasa-dar-ul-falah-logo.jpg" alt="مدرسہ دار الفلاح"></div>
-        <div class="face back"><img src="images/Artboard 1 copy 4@4x-100.jpg" alt="تعارفِ ادارہ، تاسیس و بانی، روحانی نسبت اور مقاصد"></div>
-      </div>
-      <div class="sheet" data-i="1">
-        <div class="face front"><img src="images/Artboard 1 copy 5@4x-100.jpg" alt="تعلیمی سرگرمیاں"></div>
-        <div class="face back"><img src="images/Artboard 1 copy 6@4x-100.jpg" alt="تعلیمی سرگرمیاں اور مستقبل کے اہداف"></div>
-      </div>
-      <div class="sheet" data-i="2">
-        <div class="face front"><img src="images/Artboard 1 copy 7@4x-100.jpg" alt="غیر تعلیمی سرگرمیاں، رفاہی و فلاحی سرگرمیاں"></div>
-        <div class="face back plain"></div>
-      </div>
-    </div>
+  <div class="viewer" id="viewer">
+    <div class="book-shadow" id="bookShadow" aria-hidden="true"></div>
+    <canvas id="bookCanvas" tabindex="0" role="img" aria-describedby="kbdHelp" aria-label="تعارف نامہ"></canvas>
+    <!-- Urdu book: the next page lies on the left -->
+    <button class="nav nav-next" id="nextBtn" type="button" aria-label="اگلا صفحہ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="nav nav-prev" id="prevBtn" type="button" aria-label="پچھلا صفحہ">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="fallback" id="fallback" hidden></div>
   </div>
 
-  <!-- Mobile: one page at a time, full screen -->
-  <div class="single-wrap" id="singleWrap">
-    <div class="single" id="single">
-      <div class="leaf" data-i="0"><div class="face front plain"><img src="images/madrasa-dar-ul-falah-logo.jpg" alt="مدرسہ دار الفلاح"></div><div class="face back"></div></div>
-      <div class="leaf" data-i="1"><div class="face front"><img src="images/Artboard 1 copy 4@4x-100.jpg" alt="تعارفِ ادارہ"></div><div class="face back"></div></div>
-      <div class="leaf" data-i="2"><div class="face front"><img src="images/Artboard 1 copy 5@4x-100.jpg" alt="تعلیمی سرگرمیاں"></div><div class="face back"></div></div>
-      <div class="leaf" data-i="3"><div class="face front"><img src="images/Artboard 1 copy 6@4x-100.jpg" alt="تعلیمی سرگرمیاں اور اہداف"></div><div class="face back"></div></div>
-      <div class="leaf" data-i="4"><div class="face front"><img src="images/Artboard 1 copy 7@4x-100.jpg" alt="رفاہی و فلاحی سرگرمیاں"></div><div class="face back"></div></div>
-    </div>
+  <div class="pager" aria-hidden="true">
+    <span id="pageNow">۱</span><span class="sep">/</span><span id="pageTotal">۸</span>
   </div>
-
-  <div class="controls">
-    <button id="prevBtn" type="button"><span class="arr">❯</span> پچھلا صفحہ</button>
-    <span id="status" aria-live="polite">سرورق</span>
-    <button id="nextBtn" type="button">اگلا صفحہ <span class="arr">❮</span></button>
-  </div>
-  <p class="hint">صفحے پر کلک کریں، بٹن دبائیں یا سوائپ کریں۔</p>
+  <p class="sr-only" id="status" aria-live="polite"></p>
 </main>
 
 <script src="script.js"></script>
